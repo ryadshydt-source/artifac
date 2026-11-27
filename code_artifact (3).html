@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اكتشف ليبيا | Explore Libya — مدن، آثار، صحراء، جبال وفنادق</title>
+
+    <!-- خطوط عربية وإنجليزية أنيقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        ar: ['Cairo', 'sans-serif'],
+                        en: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        libyaSand: '#FBF7F0',
+                        libyaSandWarm: '#F3ECE0',
+                        libyaInk: '#12263A',
+                        libyaSlate: '#4A5D73',
+                        libyaTeal: '#0D6E6E',
+                        libyaTealDark: '#084E4E',
+                        libyaDune: '#C87D32',
+                        libyaDuneLight: '#E59D54',
+                        libyaGold: '#D4A024',
+                    },
+                    boxShadow: {
+                        'soft-card': '0 14px 35px -10px rgba(18, 38, 58, 0.10)',
+                        'hover-card': '0 22px 45px -12px rgba(13, 110, 110, 0.18)',
+                        'dune-glow': '0 10px 25px -5px rgba(200, 125, 50, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FBF7F0;
+            color: #12263A;
+            overflow-x: hidden;
+        }
+        body[dir="rtl"] {
+            font-family: 'Cairo', sans-serif;
+        }
+        body[dir="ltr"] {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .tour-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(18, 38, 58, 0.08);
+            transition: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .tour-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(13, 110, 110, 0.35);
+            box-shadow: 0 22px 45px -12px rgba(13, 110, 110, 0.18);
+        }
+
+        @keyframes pulsePin {
+            0% { transform: scale(1); opacity: 0.65; }
+            70% { transform: scale(1.9); opacity: 0; }
+            100% { transform: scale(1.9); opacity: 0; }
+        }
+        .map-pin-ring {
+            animation: pulsePin 2.2s infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3ECE0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C87D32;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body dir="rtl" class="antialiased selection:bg-libyaTeal selection:text-white">
+
+    <!-- ==================== شريط التنقل العلوي (Header) ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-[#FBF7F0]/92 backdrop-blur-md border-b border-libyaInk/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- الشعار -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-libyaTeal to-libyaInk flex items-center justify-center text-white text-xl shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="brandTitle" class="text-xl font-black text-libyaInk leading-tight">اكتشف ليبيا</span>
+                        <span id="brandSubtitle" class="text-[11px] font-bold text-libyaDune">ساحل • صحراء • جبل</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <nav class="hidden xl:flex items-center gap-6 text-sm font-bold">
+                    <a href="#home" data-i18n="navHome" class="text-libyaTeal hover:text-libyaDune transition-colors">الرئيسية</a>
+                    <a href="#vision" data-i18n="navVision" class="text-libyaInk hover:text-libyaTeal transition-colors">التصور والمناطق</a>
+                    <a href="#destinations" data-i18n="navDestinations" class="text-libyaInk hover:text-libyaTeal transition-colors">المدن والوجهات</a>
+                    <a href="#map-section" data-i18n="navMap" class="text-libyaInk hover:text-libyaTeal transition-colors">الخريطة التفاعلية</a>
+                    <a href="#hotels" data-i18n="navHotels" class="text-libyaInk hover:text-libyaTeal transition-colors">الفنادق</a>
+                    <a href="#trips" data-i18n="navTrips" class="text-libyaInk hover:text-libyaTeal transition-colors">الرحلات والحجز</a>
+                </nav>
+
+                <!-- أزرار التحكم: اللغة، الحجوزات المحفوظة، قائمة الجوال -->
+                <div class="flex items-center gap-2.5">
+                    <!-- زر تبديل اللغة العربية / الإنجليزية -->
+                    <button id="langToggleBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-libyaSandWarm text-libyaInk border border-libyaInk/15 font-extrabold text-xs sm:text-sm shadow-xs transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-libyaTeal"></i>
+                        <span id="langToggleLabel">English</span>
+                    </button>
+
+                    <!-- زر حجوزاتي -->
+                    <button id="openMyBookingsBtn" type="button" class="relative px-3.5 py-2 rounded-xl bg-white hover:bg-libyaSandWarm text-libyaInk border border-libyaInk/15 font-bold text-xs sm:text-sm shadow-xs transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-suitcase-rolling text-libyaDune"></i>
+                        <span data-i18n="myBookings" class="hidden sm:inline">حجوزاتي</span>
+                        <span id="bookingsCountBadge" class="px-1.5 py-0.5 rounded-full bg-libyaTeal text-white text-[11px] font-black">0</span>
+                    </button>
+
+                    <!-- زر احجز رحلة -->
+                    <a href="#booking-form-section" data-i18n="bookNow" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-libyaDune hover:bg-libyaDuneLight text-white font-extrabold text-xs sm:text-sm shadow-dune-glow transition-all">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>احجز رحلة</span>
+                    </a>
+
+                    <!-- زر قائمة الجوال -->
+                    <button id="mobileMenuBtn" aria-label="Menu" class="xl:hidden w-10 h-10 rounded-xl bg-white border border-libyaInk/15 text-libyaInk flex items-center justify-center">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-white border-b border-libyaInk/10 px-6 pt-3 pb-6 space-y-2.5 shadow-xl">
+            <a href="#home" data-i18n="navHome" class="mobile-nav-link block py-2 text-libyaTeal font-bold">الرئيسية</a>
+            <a href="#vision" data-i18n="navVision" class="mobile-nav-link block py-2 text-libyaInk hover:text-libyaTeal font-bold">التصور والمناطق</a>
+            <a href="#destinations" data-i18n="navDestinations" class="mobile-nav-link block py-2 text-libyaInk hover:text-libyaTeal font-bold">المدن والوجهات</a>
+            <a href="#map-section" data-i18n="navMap" class="mobile-nav-link block py-2 text-libyaInk hover:text-libyaTeal font-bold">الخريطة التفاعلية</a>
+            <a href="#hotels" data-i18n="navHotels" class="mobile-nav-link block py-2 text-libyaInk hover:text-libyaTeal font-bold">الفنادق</a>
+            <a href="#trips" data-i18n="navTrips" class="mobile-nav-link block py-2 text-libyaInk hover:text-libyaTeal font-bold">الرحلات والحجز</a>
+        </div>
+    </header>
+
+    <!-- ==================== القسم الرئيسي (Hero Section) ==================== -->
+    <section id="home" class="relative pt-10 pb-20 lg:py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- النص والبحث السريع -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-libyaTeal/20 text-libyaTeal text-xs sm:text-sm font-extrabold shadow-xs">
+                        <i class="fa-solid fa-sun text-libyaDune"></i>
+                        <span data-i18n="heroBadge">بوابة السياحة والتراث في مدن ومناطق ليبيا</span>
+                    </div>
+
+                    <h1 data-i18n="heroTitle" class="text-3xl sm:text-5xl lg:text-[54px] font-black text-libyaInk leading-[1.2]">
+                        حيث تلتقي <span class="text-libyaTeal">الآثار العريقة</span> بكثبان الصحراء الذهبية
+                    </h1>
+
+                    <p data-i18n="heroDesc" class="text-libyaSlate text-base sm:text-lg leading-relaxed max-w-2xl">
+                        استكشف لبدة الكبرى وصبراتة على المتوسط، وواحات غات والصحراء الكبرى، ومرتفعات الجبل الأخضر وشحات، وتعرف على أفضل الفنادق والرحلات السياحية المنظمة.
+                    </p>
+
+                    <!-- شريط بحث سريع عن المدن والوجهات -->
+                    <div class="bg-white p-2.5 rounded-2xl shadow-soft-card border border-libyaInk/10 flex flex-col sm:flex-row gap-2 max-w-2xl">
+                        <div class="relative flex-1">
+                            <input id="heroSearchInput" type="text" data-i18n-placeholder="searchPlaceholder"
+                                   placeholder="ابحث عن مدينة أو وجهة (طرابلس، غات، لبدة، صبراتة، شحات، بنغازي)..."
+                                   class="w-full px-4 py-3 rounded-xl bg-libyaSand text-libyaInk placeholder-libyaSlate/70 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-libyaTeal">
+                        </div>
+                        <a href="#destinations" id="heroSearchBtn" class="px-6 py-3 rounded-xl bg-libyaTeal hover:bg-libyaTealDark text-white font-extrabold text-sm flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span data-i18n="searchBtn">بحث</span>
+                        </a>
+                    </div>
+
+                    <!-- إحصائيات -->
+                    <div class="grid grid-cols-3 gap-4 pt-2 max-w-lg">
+                        <div class="bg-white rounded-2xl p-3.5 border border-libyaInk/10 shadow-2xs">
+                            <div class="text-2xl font-black text-libyaTeal">6+</div>
+                            <div data-i18n="statRegions" class="text-xs font-bold text-libyaSlate mt-0.5">مدن ومناطق رئيسية</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3.5 border border-libyaInk/10 shadow-2xs">
+                            <div class="text-2xl font-black text-libyaDune">3</div>
+                            <div data-i18n="statBiomes" class="text-xs font-bold text-libyaSlate mt-0.5">أقاليم طبيعية متنوعة</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3.5 border border-libyaInk/10 shadow-2xs">
+                            <div class="text-2xl font-black text-libyaInk">2000+</div>
+                            <div data-i18n="statHeritage" class="text-xs font-bold text-libyaSlate mt-0.5">سنة من الإرث التاريخي</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة رئيسية مزدوجة التصميم -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden bg-white p-3 shadow-soft-card border border-libyaInk/10">
+                        <div class="aspect-[4/4.3] rounded-2xl overflow-hidden relative bg-libyaInk">
+                            <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=85"
+                                 onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22860%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%230D6E6E%22/><stop offset=%22100%25%22 stop-color=%22%23C87D32%22/></linearGradient></defs><rect width=%22800%22 height=%22860%22 fill=%22url(%23g)%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22white%22 font-size=%2236%22 font-family=%22sans-serif%22 text-anchor=%22middle%22>Explore Libya</text></svg>';"
+                                 alt="Libya Sahara and Heritage"
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-libyaInk/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 right-4 left-4 bg-white/95 backdrop-blur-xs rounded-2xl p-4 shadow-lg flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-[11px] font-extrabold text-libyaDune block" data-i18n="heroCardTag">تصور بصري متكامل</span>
+                                    <h3 class="text-sm sm:text-base font-black text-libyaInk" data-i18n="heroCardTitle">أكاكوس، لبدة الكبرى والجبل الأخضر</h3>
+                                </div>
+                                <a href="#vision" class="w-10 h-10 rounded-xl bg-libyaTeal text-white flex items-center justify-center shrink-0 hover:bg-libyaTealDark transition-colors">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. قسم تصور مدن ومناطق ليبيا (Visual Concept & Libyan Regions Vision) ==================== -->
+    <section id="vision" class="py-16 lg:py-24 bg-libyaSandWarm/75 border-y border-libyaInk/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span data-i18n="visionEyebrow" class="inline-block px-3.5 py-1 rounded-full bg-libyaDune/15 text-libyaDune font-extrabold text-xs uppercase tracking-wider mb-2">
+                    رؤية وتصور بصري لمدن ومناطق ليبيا
+                </span>
+                <h2 data-i18n="visionHeading" class="text-3xl sm:text-4xl lg:text-[42px] font-black text-libyaInk">
+                    تصور مدن ومناطق ليبيا عبر <span class="text-libyaTeal">ثلاثة أقاليم أصيلة</span>
+                </h2>
+                <p data-i18n="visionSubheading" class="text-libyaSlate text-sm sm:text-base mt-3 leading-relaxed">
+                    تصور بصري وثقافي يجمع بين الهوية المتوسطية الساحلية، وعمق الصحراء الكبرى وواحات الطوارق، وخضرة المرتفعات الجبلية والغابات.
+                </p>
+            </div>
+
+            <!-- 3 بطاقات للأقاليم والمناطق الليبية مع الهوية البصرية واتجاه التصوير وأبرز المعالم -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-10">
+
+                <!-- إقليم الساحل والتراث المتوسطي -->
+                <div class="tour-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-xl bg-libyaTeal/12 text-libyaTeal font-extrabold text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-water"></i>
+                                <span data-i18n="regCoastBadge">الساحل والتراث المتوسطي</span>
+                            </span>
+                            <span class="text-xs font-bold text-libyaSlate">Tripoli • Leptis • Sabratha • Benghazi</span>
+                        </div>
+
+                        <h3 data-i18n="regCoastTitle" class="text-xl font-black text-libyaInk">إشراقة البحر وحجر الإمبراطوريات</h3>
+                        <p data-i18n="regCoastDesc" class="text-sm text-libyaSlate leading-relaxed">
+                            تصور بصري يمزج زرقة البحر الأبيض المتوسط مع الحجر الجيري الذهبي في لبدة الكبرى وصبراتة، وحيوية المدينة القديمة في طرابلس والكورنيش الساحلي في بنغازي.
+                        </p>
+
+                        <!-- لوحة الألوان واتجاه التصوير -->
+                        <div class="bg-libyaSand rounded-2xl p-3.5 border border-libyaInk/8 space-y-2">
+                            <div class="flex items-center justify-between text-xs font-bold text-libyaInk">
+                                <span data-i18n="paletteLabel">الهوية اللونية المقترحة:</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#0D6E6E] border border-white shadow-2xs" title="Mediterranean Teal"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#D8B88A] border border-white shadow-2xs" title="Limestone Sand"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#12263A] border border-white shadow-2xs" title="Deep Harbor Navy"></span>
+                                </div>
+                            </div>
+                            <p data-i18n="regCoastPhoto" class="text-xs text-libyaSlate">
+                                <strong class="text-libyaInk">اتجاه التصوير:</strong> إضاءة ذهبية مبكرة تبرز الأعمدة الرومانية والمسارح المفتوحة مع أفق البحر.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 mt-4 border-t border-libyaInk/10 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaInk text-xs font-bold">#طرابلس</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaInk text-xs font-bold">#لبدة_الكبرى</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaInk text-xs font-bold">#صبراتة</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaInk text-xs font-bold">#بنغازي</span>
+                    </div>
+                </div>
+
+                <!-- إقليم الصحراء الكبرى والواحات -->
+                <div class="tour-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-xl bg-libyaDune/15 text-libyaDune font-extrabold text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-sun"></i>
+                                <span data-i18n="regDesertBadge">الصحراء الكبرى والواحات</span>
+                            </span>
+                            <span class="text-xs font-bold text-libyaSlate">Ghat • Acacus • Ubari</span>
+                        </div>
+
+                        <h3 data-i18n="regDesertTitle" class="text-xl font-black text-libyaInk">كثبان الكهرمان وفن الصخور القديمة</h3>
+                        <p data-i18n="regDesertDesc" class="text-sm text-libyaSlate leading-relaxed">
+                            تصور يبرز سكون الصحراء في غات وجبال أكاكوس، والنقوش الصخرية ما قبل التاريخ، والبحيرات الصحراوية، وكرم الضيافة وحرفية التراث الصحراوي الأصيل.
+                        </p>
+
+                        <div class="bg-libyaSand rounded-2xl p-3.5 border border-libyaInk/8 space-y-2">
+                            <div class="flex items-center justify-between text-xs font-bold text-libyaInk">
+                                <span data-i18n="paletteLabel">الهوية اللونية المقترحة:</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#C87D32] border border-white shadow-2xs" title="Amber Dune"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#7A3E1D] border border-white shadow-2xs" title="Terracotta Rock"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#F3ECE0] border border-libyaInk/20 shadow-2xs" title="Desert Cream"></span>
+                                </div>
+                            </div>
+                            <p data-i18n="regDesertPhoto" class="text-xs text-libyaSlate">
+                                <strong class="text-libyaInk">اتجاه التصوير:</strong> ظلال طويلة عند الغروب، تشكيلات الكثبان المتموجة، وسماء النجوم الصافية ليلاً.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 mt-4 border-t border-libyaInk/10 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaInk text-xs font-bold">#غات</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaInk text-xs font-bold">#جبال_أكاكوس</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaInk text-xs font-bold">#الواحات</span>
+                    </div>
+                </div>
+
+                <!-- إقليم الجبل الأخضر والمرتفعات -->
+                <div class="tour-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-xl bg-emerald-700/12 text-emerald-800 font-extrabold text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-mountain-sun"></i>
+                                <span data-i18n="regMountainBadge">الجبل الأخضر والمرتفعات</span>
+                            </span>
+                            <span class="text-xs font-bold text-libyaSlate">Shahat • Cyrene • Al-Jabal</span>
+                        </div>
+
+                        <h3 data-i18n="regMountainTitle" class="text-xl font-black text-libyaInk">غابات الأرز والمدرجات التاريخية</h3>
+                        <p data-i18n="regMountainDesc" class="text-sm text-libyaSlate leading-relaxed">
+                            تصور يعكس الطابع الطبيعي المعتدل في الجبل الأخضر، والأودية الخضراء، وآثار قورينا في شحات التي تطل على السهول والتلال الخصبة.
+                        </p>
+
+                        <div class="bg-libyaSand rounded-2xl p-3.5 border border-libyaInk/8 space-y-2">
+                            <div class="flex items-center justify-between text-xs font-bold text-libyaInk">
+                                <span data-i18n="paletteLabel">الهوية اللونية المقترحة:</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#1E6B4B] border border-white shadow-2xs" title="Cedar Green"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#8EA865] border border-white shadow-2xs" title="Olive Valley"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#12263A] border border-white shadow-2xs" title=" Highland Slate"></span>
+                                </div>
+                            </div>
+                            <p data-i18n="regMountainPhoto" class="text-xs text-libyaSlate">
+                                <strong class="text-libyaInk">اتجاه التصوير:</strong> لقطات بانورامية تجمع بين الغطاء النباتي الكثيف والمدرجات الأثرية والضباب الصباحي.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 mt-4 border-t border-libyaInk/10 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaInk text-xs font-bold">#الجبل_الأخضر</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaInk text-xs font-bold">#شحات_قورينا</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaInk text-xs font-bold">#الطبيعة_والأودية</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- شريط مقترحات مسارات تجربة الزائر -->
+            <div class="bg-white rounded-3xl p-6 border border-libyaInk/10 shadow-soft-card">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h4 data-i18n="routesBarTitle" class="text-base sm:text-lg font-black text-libyaInk">تصور مسارات الرحلات المقترحة للزوار:</h4>
+                        <p data-i18n="routesBarDesc" class="text-xs sm:text-sm text-libyaSlate mt-0.5">اختر مساراً مستوحى من المناطق الليبية واطلع على تفاصيل المدن والرحلات المتاحة.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button type="button" onclick="selectCityAndScroll('leptis')" class="px-4 py-2 rounded-xl bg-libyaTeal/10 hover:bg-libyaTeal text-libyaTeal hover:text-white text-xs font-extrabold transition-colors">
+                            <span data-i18n="route1">مسار التراث الساحلي (طرابلس - لبدة - صبراتة)</span>
+                        </button>
+                        <button type="button" onclick="selectCityAndScroll('ghat')" class="px-4 py-2 rounded-xl bg-libyaDune/15 hover:bg-libyaDune text-libyaDune hover:text-white text-xs font-extrabold transition-colors">
+                            <span data-i18n="route2">مسار الصحراء والواحات (غات وأكاكوس)</span>
+                        </button>
+                        <button type="button" onclick="selectCityAndScroll('shahat')" class="px-4 py-2 rounded-xl bg-emerald-700/12 hover:bg-emerald-700 text-emerald-800 hover:text-white text-xs font-extrabold transition-colors">
+                            <span data-i18n="route3">مسار المرتفعات والآثار (شحات والجبل الأخضر)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 1 & 2 & 4. المدن والوجهات (بحث + فلترة حسب النوع + تفاصيل كل مدينة) ==================== -->
+    <section id="destinations" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span data-i18n="destEyebrow" class="text-libyaTeal font-extrabold text-xs sm:text-sm uppercase tracking-wider">وجهات مختارة بعناية</span>
+                    <h2 data-i18n="destHeading" class="text-3xl sm:text-4xl lg:text-[42px] font-black text-libyaInk mt-1">
+                        المدن والمناطق السياحية في ليبيا
+                    </h2>
+                </div>
+
+                <!-- بحث مباشر في قسم المدن -->
+                <div class="relative w-full lg:w-80">
+                    <input id="destSearchInput" type="text" data-i18n-placeholder="searchPlaceholder"
+                           placeholder="ابحث بالاسم أو الكلمة المفتاحية..."
+                           class="w-full pr-10 pl-4 py-3 rounded-xl bg-white border border-libyaInk/15 text-sm font-semibold text-libyaInk placeholder-libyaSlate/70 focus:outline-none focus:border-libyaTeal">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-libyaTeal"></i>
+                </div>
+            </div>
+
+            <!-- أزرار فلترة المدن حسب النوع -->
+            <div id="categoryFilters" class="flex flex-wrap items-center gap-2.5 mb-10">
+                <!-- يتم توليدها ديناميكياً حسب اللغة -->
+            </div>
+
+            <!-- شبكة المدن والوجهات -->
+            <div id="destinationsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- يتم توليدها ديناميكياً -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 7. الخريطة التفاعلية للوجهات الليبية (Interactive Map) ==================== -->
+    <section id="map-section" class="py-16 lg:py-24 bg-libyaSandWarm/75 border-y border-libyaInk/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span data-i18n="mapEyebrow" class="text-libyaDune font-extrabold text-xs sm:text-sm uppercase tracking-wider">استكشف جغرافية ليبيا</span>
+                <h2 data-i18n="mapHeading" class="text-3xl sm:text-4xl lg:text-[42px] font-black text-libyaInk mt-1">
+                    الخريطة التفاعلية للوجهات الليبية
+                </h2>
+                <p data-i18n="mapSubheading" class="text-libyaSlate text-sm sm:text-base mt-2">
+                    اضغط على أي نقطة على الخريطة أو اختر مدينة من القائمة لعرض معلوماتها، فنادقها، والرحلات المتجهة إليها.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                <!-- الخريطة التفاعلية SVG -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-libyaInk/10 shadow-soft-card flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-extrabold text-libyaTeal flex items-center gap-1.5">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span data-i18n="mapInteractiveBadge">خريطة تفاعلية — انقر على النقاط</span>
+                        </span>
+                        <span id="mapSelectedTag" class="px-3 py-1 rounded-full bg-libyaDune/15 text-libyaDune text-xs font-extrabold">
+                            طرابلس
+                        </span>
+                    </div>
+
+                    <div class="w-full aspect-[4/3.3] rounded-2xl bg-[#EEF5F4] border border-libyaTeal/15 overflow-hidden relative flex items-center justify-center p-2">
+                        <svg id="libyaMapSvg" viewBox="0 0 600 500" class="w-full h-full max-h-[440px] select-none" role="img" aria-label="Interactive Map of Libya">
+                            <!-- خلفية البحر المتوسط -->
+                            <rect x="0" y="0" width="600" height="500" fill="#E3F0EF" />
+                            <text x="310" y="42" fill="#4A7C7E" font-size="14" font-weight="bold" opacity="0.75">Mediterranean Sea • البحر المتوسط</text>
+
+                            <!-- حدود ليبيا التقريبية -->
+                            <path d="M 110 82 L 495 82 L 495 165 L 445 190 L 445 452 L 325 452 L 325 365 L 225 365 L 155 285 L 110 215 Z"
+                                  fill="#F9EFE0" stroke="#0D6E6E" stroke-width="3" stroke-linejoin="round" />
+
+                            <!-- خطوط إقليمية خفيفة -->
+                            <line x1="115" y1="145" x2="492" y2="145" stroke="#C87D32" stroke-width="1" stroke-dasharray="5 5" opacity="0.45" />
+                            <text x="130" y="138" fill="#8C5A2B" font-size="11" font-weight="bold" opacity="0.8">Coastal &amp; Mountain Belt</text>
+                            <text x="230" y="295" fill="#A86828" font-size="13" font-weight="bold" opacity="0.65">Sahara • Fezzan &amp; Ghat</text>
+
+                            <!-- النقاط التفاعلية للمدن (تُحدث خصائصها عبر JS) -->
+                            <!-- 1. صبراتة -->
+                            <g class="map-pin cursor-pointer" data-city-id="sabratha" onclick="selectCity('sabratha')">
+                                <circle cx="178" cy="86" r="13" fill="#C87D32" class="map-pin-ring" />
+                                <circle cx="178" cy="86" r="7" fill="#C87D32" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text x="178" y="72" text-anchor="middle" fill="#12263A" font-size="12" font-weight="800" class="pin-label-sabratha">صبراتة</text>
+                            </g>
+
+                            <!-- 2. طرابلس -->
+                            <g class="map-pin cursor-pointer" data-city-id="tripoli" onclick="selectCity('tripoli')">
+                                <circle cx="215" cy="84" r="14" fill="#0D6E6E" class="map-pin-ring" />
+                                <circle cx="215" cy="84" r="8" fill="#0D6E6E" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text x="218" y="66" text-anchor="middle" fill="#12263A" font-size="13" font-weight="900" class="pin-label-tripoli">طرابلس</text>
+                            </g>
+
+                            <!-- 3. لبدة الكبرى / الخمس -->
+                            <g class="map-pin cursor-pointer" data-city-id="leptis" onclick="selectCity('leptis')">
+                                <circle cx="255" cy="90" r="13" fill="#C87D32" class="map-pin-ring" />
+                                <circle cx="255" cy="90" r="7" fill="#C87D32" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text x="275" y="76" text-anchor="start" fill="#12263A" font-size="12" font-weight="800" class="pin-label-leptis">لبدة الكبرى</text>
+                            </g>
+
+                            <!-- 4. شحات / الجبل الأخضر -->
+                            <g class="map-pin cursor-pointer" data-city-id="shahat" onclick="selectCity('shahat')">
+                                <circle cx="425" cy="96" r="13" fill="#1E6B4B" class="map-pin-ring" />
+                                <circle cx="425" cy="96" r="7" fill="#1E6B4B" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text x="425" y="76" text-anchor="middle" fill="#12263A" font-size="12" font-weight="800" class="pin-label-shahat">شحات / الجبل الأخضر</text>
+                            </g>
+
+                            <!-- 5. بنغازي -->
+                            <g class="map-pin cursor-pointer" data-city-id="benghazi" onclick="selectCity('benghazi')">
+                                <circle cx="385" cy="122" r="13" fill="#0D6E6E" class="map-pin-ring" />
+                                <circle cx="385" cy="122" r="7" fill="#0D6E6E" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text x="385" y="144" text-anchor="middle" fill="#12263A" font-size="12" font-weight="800" class="pin-label-benghazi">بنغازي</text>
+                            </g>
+
+                            <!-- 6. غات والصحراء -->
+                            <g class="map-pin cursor-pointer" data-city-id="ghat" onclick="selectCity('ghat')">
+                                <circle cx="175" cy="360" r="14" fill="#C87D32" class="map-pin-ring" />
+                                <circle cx="175" cy="360" r="8" fill="#C87D32" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text x="175" y="388" text-anchor="middle" fill="#12263A" font-size="13" font-weight="900" class="pin-label-ghat">غات والصحراء</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- أزرار سريعة لاختيار المدينة من الخريطة -->
+                    <div id="mapQuickButtons" class="flex flex-wrap gap-2 mt-4">
+                        <!-- يتم توليدها ديناميكياً -->
+                    </div>
+                </div>
+
+                <!-- لوحة معلومات المدينة المختارة المرتبطة بالخريطة -->
+                <div id="mapCityPanel" class="lg:col-span-5 bg-white rounded-3xl p-6 border border-libyaInk/10 shadow-soft-card flex flex-col justify-between">
+                    <!-- يتم تعبئتها ديناميكياً عبر JS -->
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. قسم الفنادق والأسعار (Hotels & Prices) ==================== -->
+    <section id="hotels" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span data-i18n="hotelsEyebrow" class="text-libyaDune font-extrabold text-xs sm:text-sm uppercase tracking-wider">إقامة مريحة ومختارة</span>
+                    <h2 data-i18n="hotelsHeading" class="text-3xl sm:text-4xl lg:text-[42px] font-black text-libyaInk mt-1">
+                        الفنادق والأسعار الليلية
+                    </h2>
+                </div>
+
+                <!-- فلتر الفنادق حسب المدينة -->
+                <select id="hotelCityFilter" class="px-4 py-3 rounded-xl bg-white border border-libyaInk/15 text-sm font-bold text-libyaInk focus:outline-none focus:border-libyaTeal">
+                    <option value="all" data-i18n="filterAllCities">جميع المدن والمناطق</option>
+                </select>
+            </div>
+
+            <div id="hotelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- يتم توليدها ديناميكياً -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 5 & 6. الرحلات السياحية ومدتها + نموذج حجز الرحلات ==================== -->
+    <section id="trips" class="py-16 lg:py-24 bg-libyaSandWarm/75 border-t border-libyaInk/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span data-i18n="tripsEyebrow" class="text-libyaTeal font-extrabold text-xs sm:text-sm uppercase tracking-wider">برامج منظمة ومغامرات أصيلة</span>
+                <h2 data-i18n="tripsHeading" class="text-3xl sm:text-4xl lg:text-[42px] font-black text-libyaInk mt-1">
+                    الرحلات السياحية ومدتها
+                </h2>
+                <p data-i18n="tripsSubheading" class="text-libyaSlate text-sm sm:text-base mt-2">
+                    اختر برنامج الرحلة المناسب لك واطلع على عدد الأيام والليالي ومحطات المسار، ثم احجز مقعدك مباشرة.
+                </p>
+            </div>
+
+            <!-- شبكة الرحلات السياحية -->
+            <div id="tripsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-16">
+                <!-- يتم توليدها ديناميكياً -->
+            </div>
+
+            <!-- 6. نموذج حجز الرحلات التفاعلي -->
+            <div id="booking-form-section" class="max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-libyaInk/10 shadow-soft-card">
+                <div class="mb-8">
+                    <span data-i18n="bookingEyebrow" class="text-libyaDune font-extrabold text-xs uppercase tracking-wider">حجز فوري ومؤكد</span>
+                    <h3 data-i18n="bookingHeading" class="text-2xl sm:text-3xl font-black text-libyaInk mt-1">نموذج حجز الرحلات السياحية</h3>
+                    <p data-i18n="bookingSubheading" class="text-sm text-libyaSlate mt-1">أدخل بياناتك واختر الرحلة والتاريخ وعدد المسافرين لإصدار رقم تأكيد فوري.</p>
+                </div>
+
+                <form id="tripBookingForm" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="bookingTripSelect" data-i18n="labelTrip" class="block text-xs font-extrabold text-libyaInk mb-1.5">اختر الرحلة السياحية *</label>
+                            <select id="bookingTripSelect" required class="w-full px-4 py-3 rounded-xl bg-libyaSand border border-libyaInk/15 text-sm font-bold text-libyaInk focus:outline-none focus:border-libyaTeal">
+                                <!-- يتم ملؤها ديناميكياً -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="bookingDateInput" data-i18n="labelDate" class="block text-xs font-extrabold text-libyaInk mb-1.5">تاريخ الانطلاق المفضل *</label>
+                            <input id="bookingDateInput" type="date" required class="w-full px-4 py-3 rounded-xl bg-libyaSand border border-libyaInk/15 text-sm font-bold text-libyaInk focus:outline-none focus:border-libyaTeal">
+                        </div>
+
+                        <div>
+                            <label for="bookingTravelersInput" data-i18n="labelTravelers" class="block text-xs font-extrabold text-libyaInk mb-1.5">عدد المسافرين *</label>
+                            <input id="bookingTravelersInput" type="number" min="1" max="20" value="2" required class="w-full px-4 py-3 rounded-xl bg-libyaSand border border-libyaInk/15 text-sm font-bold text-libyaInk focus:outline-none focus:border-libyaTeal">
+                        </div>
+
+                        <div>
+                            <label for="bookingNameInput" data-i18n="labelFullName" class="block text-xs font-extrabold text-libyaInk mb-1.5">الاسم الكامل *</label>
+                            <input id="bookingNameInput" type="text" required data-i18n-placeholder="phFullName" placeholder="الاسم الثلاثي" class="w-full px-4 py-3 rounded-xl bg-libyaSand border border-libyaInk/15 text-sm font-semibold text-libyaInk focus:outline-none focus:border-libyaTeal">
+                        </div>
+
+                        <div>
+                            <label for="bookingEmailInput" data-i18n="labelEmail" class="block text-xs font-extrabold text-libyaInk mb-1.5">البريد الإلكتروني *</label>
+                            <input id="bookingEmailInput" type="email" required placeholder="name@example.com" dir="ltr" class="w-full px-4 py-3 rounded-xl bg-libyaSand border border-libyaInk/15 text-sm font-semibold text-libyaInk focus:outline-none focus:border-libyaTeal">
+                        </div>
+
+                        <div>
+                            <label for="bookingPhoneInput" data-i18n="labelPhone" class="block text-xs font-extrabold text-libyaInk mb-1.5">رقم الهاتف / واتساب *</label>
+                            <input id="bookingPhoneInput" type="tel" required placeholder="+218 91 000 0000" dir="ltr" class="w-full px-4 py-3 rounded-xl bg-libyaSand border border-libyaInk/15 text-sm font-semibold text-libyaInk focus:outline-none focus:border-libyaTeal">
+                        </div>
+                    </div>
+
+                    <!-- تقدير التكلفة الإجمالية المباشر -->
+                    <div class="bg-libyaSand rounded-2xl p-4 border border-libyaTeal/20 flex flex-wrap items-center justify-between gap-4">
+                        <div class="text-xs sm:text-sm font-bold text-libyaSlate">
+                            <span data-i18n="estimatedTotalLabel">التكلفة التقديرية للرحلة:</span>
+                        </div>
+                        <div id="bookingEstimatedTotal" class="text-xl sm:text-2xl font-black text-libyaTeal">
+                            $0
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-4 rounded-xl bg-libyaDune hover:bg-libyaDuneLight text-white font-black text-base shadow-dune-glow transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-i18n="submitBookingBtn">تأكيد حجز الرحلة وإصدار المرجع</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- بطاقة تأكيد الحجز بعد الإرسال -->
+                <div id="bookingConfirmationCard" class="hidden mt-8 bg-emerald-50 border border-emerald-200 rounded-2xl p-6 space-y-3">
+                    <!-- يتم تعبئتها ديناميكياً -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== التذييل (Footer) ==================== -->
+    <footer class="py-10 bg-libyaInk text-white/85">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-libyaTeal flex items-center justify-center text-white">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <span id="footerBrand" class="font-black text-lg text-white">اكتشف ليبيا • Explore Libya</span>
+            </div>
+            <p data-i18n="footerCopy" class="text-xs sm:text-sm text-white/70 text-center">
+                دليل تفاعلي للمدن والآثار والصحراء والجبال والفنادق والرحلات في ليبيا.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== 4. نافذة تفاصيل المدينة / المنطقة (City Details Modal) ==================== -->
+    <div id="cityModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div id="cityModalBackdrop" class="absolute inset-0 bg-libyaInk/70 backdrop-blur-xs"></div>
+        <div class="relative w-full max-w-3xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-libyaInk/15 z-10 max-h-[90vh] flex flex-col">
+            <button id="closeCityModalBtn" aria-label="Close" class="absolute top-4 left-4 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-libyaDune text-libyaInk hover:text-white flex items-center justify-center shadow-md transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="cityModalBody" class="overflow-y-auto p-6 sm:p-8 space-y-6">
+                <!-- يتم ملؤها ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة حجوزاتي المحفوظة (My Bookings Modal) ==================== -->
+    <div id="myBookingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div id="myBookingsBackdrop" class="absolute inset-0 bg-libyaInk/70 backdrop-blur-xs"></div>
+        <div class="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-libyaInk/15 z-10 max-h-[88vh] flex flex-col">
+            <div class="p-5 border-b border-libyaInk/10 flex items-center justify-between bg-libyaSand">
+                <h3 data-i18n="myBookingsTitle" class="text-lg font-black text-libyaInk flex items-center gap-2">
+                    <i class="fa-solid fa-suitcase-rolling text-libyaDune"></i>
+                    <span>حجوزاتي المحفوظة</span>
+                </h3>
+                <button id="closeMyBookingsBtn" class="w-9 h-9 rounded-xl bg-white hover:bg-libyaDune text-libyaInk hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="myBookingsList" class="p-5 overflow-y-auto space-y-3.5 flex-1">
+                <!-- يتم ملؤها ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== إشعار منبثق (Toast) ==================== -->
+    <div id="toastBox" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-libyaInk text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/15">
+            <i class="fa-solid fa-circle-check text-libyaGold"></i>
+            <span id="toastMsg" class="text-xs sm:text-sm font-bold"></span>
+        </div>
+    </div>
+
+    <!-- ==================== السكربت التفاعلي الكامل (عربي / إنجليزي + كل المميزات الـ 9) ==================== -->
+    <script>
+        // صورة بديلة احتياطية عالية الجودة في حال تعذر تحميل أي صورة خارجية
+        const fallbackImgSvg = (label) =>
+            `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%230D6E6E"/><stop offset="100%" stop-color="%23C87D32"/></linearGradient></defs><rect width="800" height="500" fill="url(%23bg)"/><text x="50%" y="50%" fill="white" font-size="30" font-family="sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${encodeURIComponent(label)}</text></svg>`;
+
+        function safeImg(url, label, cls = "w-full h-full object-cover") {
+            return `<img src="${url}" onerror="this.onerror=null; this.src='${fallbackImgSvg(label)}';" alt="${label}" class="${cls}">`;
+        }
+
+        // قاموس الترجمة الكامل (العربية / الإنجليزية)
+        const i18n = {
+            ar: {
+                brandTitle: "اكتشف ليبيا",
+                brandSubtitle: "ساحل • صحراء • جبل",
+                langToggleLabel: "English",
+                navHome: "الرئيسية",
+                navVision: "التصور والمناطق",
+                navDestinations: "المدن والوجهات",
+                navMap: "الخريطة التفاعلية",
+                navHotels: "الفنادق",
+                navTrips: "الرحلات والحجز",
+                myBookings: "حجوزاتي",
+                bookNow: "احجز رحلة",
+                heroBadge: "بوابة السياحة والتراث في مدن ومناطق ليبيا",
+                heroTitle: 'حيث تلتقي <span class="text-libyaTeal">الآثار العريقة</span> بكثبان الصحراء الذهبية',
+                heroDesc: "استكشف لبدة الكبرى وصبراتة على المتوسط، وواحات غات والصحراء الكبرى، ومرتفعات الجبل الأخضر وشحات، وتعرف على أفضل الفنادق والرحلات السياحية المنظمة.",
+                searchPlaceholder: "ابحث عن مدينة أو وجهة (طرابلس، غات، لبدة، صبراتة، شحات، بنغازي)...",
+                searchBtn: "بحث",
+                statRegions: "مدن ومناطق رئيسية",
+                statBiomes: "أقاليم طبيعية متنوعة",
+                statHeritage: "سنة من الإرث التاريخي",
+                heroCardTag: "تصور بصري متكامل",
+                heroCardTitle: "أكاكوس، لبدة الكبرى والجبل الأخضر",
+                visionEyebrow: "رؤية وتصور بصري لمدن ومناطق ليبيا",
+                visionHeading: 'تصور مدن ومناطق ليبيا عبر <span class="text-libyaTeal">ثلاثة أقاليم أصيلة</span>',
+                visionSubheading: "تصور بصري وثقافي يجمع بين الهوية المتوسطية الساحلية، وعمق الصحراء الكبرى وواحات الطوارق، وخضرة المرتفعات الجبلية والغابات.",
+                regCoastBadge: "الساحل والتراث المتوسطي",
+                regCoastTitle: "إشراقة البحر وحجر الإمبراطوريات",
+                regCoastDesc: "تصور بصري يمزج زرقة البحر الأبيض المتوسط مع الحجر الجيري الذهبي في لبدة الكبرى وصبراتة، وحيوية المدينة القديمة في طرابلس والكورنيش الساحلي في بنغازي.",
+                paletteLabel: "الهوية اللونية المقترحة:",
+                regCoastPhoto: '<strong class="text-libyaInk">اتجاه التصوير:</strong> إضاءة ذهبية مبكرة تبرز الأعمدة الرومانية والمسارح المفتوحة مع أفق البحر.',
+                regDesertBadge: "الصحراء الكبرى والواحات",
+                regDesertTitle: "كثبان الكهرمان وفن الصخور القديمة",
+                regDesertDesc: "تصور يبرز سكون الصحراء في غات وجبال أكاكوس، والنقوش الصخرية ما قبل التاريخ، والبحيرات الصحراوية، وكرم الضيافة وحرفية التراث الصحراوي الأصيل.",
+                regDesertPhoto: '<strong class="text-libyaInk">اتجاه التصوير:</strong> ظلال طويلة عند الغروب، تشكيلات الكثبان المتموجة، وسماء النجوم الصافية ليلاً.',
+                regMountainBadge: "الجبل الأخضر والمرتفعات",
+                regMountainTitle: "غابات الأرز والمدرجات التاريخية",
+                regMountainDesc: "تصور يعكس الطابع الطبيعي المعتدل في الجبل الأخضر، والأودية الخضراء، وآثار قورينا في شحات التي تطل على السهول والتلال الخصبة.",
+                regMountainPhoto: '<strong class="text-libyaInk">اتجاه التصوير:</strong> لقطات بانورامية تجمع بين الغطاء النباتي الكثيف والمدرجات الأثرية والضباب الصباحي.',
+                routesBarTitle: "تصور مسارات الرحلات المقترحة للزوار:",
+                routesBarDesc: "اختر مساراً مستوحى من المناطق الليبية واطلع على تفاصيل المدن والرحلات المتاحة.",
+                route1: "مسار التراث الساحلي (طرابلس - لبدة - صبراتة)",
+                route2: "مسار الصحراء والواحات (غات وأكاكوس)",
+                route3: "مسار المرتفعات والآثار (شحات والجبل الأخضر)",
+                destEyebrow: "وجهات مختارة بعناية",
+                destHeading: "المدن والمناطق السياحية في ليبيا",
+                mapEyebrow: "استكشف جغرافية ليبيا",
+                mapHeading: "الخريطة التفاعلية للوجهات الليبية",
+                mapSubheading: "اضغط على أي نقطة على الخريطة أو اختر مدينة من القائمة لعرض معلوماتها، فنادقها، والرحلات المتجهة إليها.",
+                mapInteractiveBadge: "خريطة تفاعلية — انقر على النقاط",
+                hotelsEyebrow: "إقامة مريحة ومختارة",
+                hotelsHeading: "الفنادق والأسعار الليلية",
+                filterAllCities: "جميع المدن والمناطق",
+                tripsEyebrow: "برامج منظمة ومغامرات أصيلة",
+                tripsHeading: "الرحلات السياحية ومدتها",
+                tripsSubheading: "اختر برنامج الرحلة المناسب لك واطلع على عدد الأيام والليالي ومحطات المسار، ثم احجز مقعدك مباشرة.",
+                bookingEyebrow: "حجز فوري ومؤكد",
+                bookingHeading: "نموذج حجز الرحلات السياحية",
+                bookingSubheading: "أدخل بياناتك واختر الرحلة والتاريخ وعدد المسافرين لإصدار رقم تأكيد فوري.",
+                labelTrip: "اختر الرحلة السياحية *",
+                labelDate: "تاريخ الانطلاق المفضل *",
+                labelTravelers: "عدد المسافرين *",
+                labelFullName: "الاسم الكامل *",
+                labelEmail: "البريد الإلكتروني *",
+                labelPhone: "رقم الهاتف / واتساب *",
+                phFullName: "الاسم الثلاثي",
+                estimatedTotalLabel: "التكلفة التقديرية للرحلة:",
+                submitBookingBtn: "تأكيد حجز الرحلة وإصدار المرجع",
+                myBookingsTitle: "حجوزاتي المحفوظة",
+                footerBrand: "اكتشف ليبيا • Explore Libya",
+                footerCopy: "دليل تفاعلي للمدن والآثار والصحراء والجبال والفنادق والرحلات في ليبيا.",
+                viewCityDetails: "تفاصيل المدينة والصور",
+                perNight: "/ ليلة",
+                bookThisTrip: "احجز هذه الرحلة",
+                bestTimeLabel: "أفضل وقت للزيارة:",
+                visionNoteLabel: "تصور المدينة:",
+                attractionsLabel: "أبرز المعالم:",
+                noResults: "لا توجد وجهات مطابقة لبحثك أو الفلتر المحدد.",
+                noBookingsYet: "لا توجد حجوزات محفوظة حتى الآن. احجز رحلتك الأولى من النموذج أدناه."
+            },
+            en: {
+                brandTitle: "Explore Libya",
+                brandSubtitle: "Coast • Sahara • Highlands",
+                langToggleLabel: "العربية",
+                navHome: "Home",
+                navVision: "Regions Vision",
+                navDestinations: "Destinations",
+                navMap: "Interactive Map",
+                navHotels: "Hotels",
+                navTrips: "Trips & Booking",
+                myBookings: "My Bookings",
+                bookNow: "Book a Trip",
+                heroBadge: "Tourism & Heritage Gateway Across Libya",
+                heroTitle: 'Where <span class="text-libyaTeal">Ancient Ruins</span> Meet Golden Sahara Dunes',
+                heroDesc: "Discover Leptis Magna and Sabratha along the Mediterranean, Ghat and the Sahara oases, and Jabal Akhdar & Shahat highlands—complete with hotels and guided tours.",
+                searchPlaceholder: "Search cities or regions (Tripoli, Ghat, Leptis Magna, Sabratha, Shahat, Benghazi)...",
+                searchBtn: "Search",
+                statRegions: "Key Cities & Regions",
+                statBiomes: "Diverse Landscapes",
+                statHeritage: "Years of Heritage",
+                heroCardTag: "Visual Concept Showcase",
+                heroCardTitle: "Acacus, Leptis Magna & Jabal Akhdar",
+                visionEyebrow: "Visual Concept & Libyan Regions Vision",
+                visionHeading: ' envisioning Libya Across <span class="text-libyaTeal">Three Distinct Regions</span>',
+                visionSubheading: "A curated visual and cultural concept uniting Mediterranean coastal heritage, Saharan oases and rock art, and lush highland plateaus.",
+                regCoastBadge: "Coastal & Mediterranean Heritage",
+                regCoastTitle: "Sea Breeze & Imperial Limestone",
+                regCoastDesc: "A visual concept blending Mediterranean blues with warm limestone in Leptis Magna and Sabratha, alongside Tripoli's Old City and Benghazi's coastal corniche.",
+                paletteLabel: "Suggested Color Palette:",
+                regCoastPhoto: '<strong class="text-libyaInk">Photography Direction:</strong> Early golden light highlighting classical columns, open theaters, and sea horizons.',
+                regDesertBadge: "Sahara & Desert Oases",
+                regDesertTitle: "Amber Dunes & Ancient Rock Art",
+                regDesertDesc: "Highlighting the serenity of Ghat and the Acacus mountains, prehistoric rock carvings, desert oases, and traditional Tuareg hospitality and crafts.",
+                regDesertPhoto: '<strong class="text-libyaInk">Photography Direction:</strong> Long sunset shadows, sculpted sand ridges, and crisp starlit desert skies.',
+                regMountainBadge: "Jabal Akhdar & Highlands",
+                regMountainTitle: "Cedar Woods & Historic Terraces",
+                regMountainDesc: "Showcasing the mild climate of Jabal Akhdar, green valleys, and the ancient ruins of Cyrene in Shahat overlooking fertile hills.",
+                regMountainPhoto: '<strong class="text-libyaInk">Photography Direction:</strong> Wide landscapes pairing dense greenery, archaeological terraces, and morning mist.',
+                routesBarTitle: "Suggested Visitor Experience Routes:",
+                routesBarDesc: "Select a regional route to inspect the destination details, hotels, and available tours.",
+                route1: "Coastal Heritage Route (Tripoli - Leptis - Sabratha)",
+                route2: "Desert & Oases Route (Ghat & Acacus)",
+                route3: "Highlands & Ruins Route (Shahat & Jabal Akhdar)",
+                destEyebrow: "Curated Destinations",
+                destHeading: "Cities & Regions of Libya",
+                mapEyebrow: "Explore Libya's Geography",
+                mapHeading: "Interactive Libya Destinations Map",
+                mapSubheading: "Click any pin on the map or choose a city below to sync its overview, hotels, and tours.",
+                mapInteractiveBadge: "Interactive Map — Click Pins",
+                hotelsEyebrow: "Curated Stays",
+                hotelsHeading: "Hotels & Nightly Rates",
+                filterAllCities: "All Cities & Regions",
+                tripsEyebrow: "Guided Programs & Adventures",
+                tripsHeading: "Tourist Trips & Duration",
+                tripsSubheading: "Choose a tour package with clear days/nights duration and itinerary highlights, then book directly.",
+                bookingEyebrow: "Instant Booking",
+                bookingHeading: "Tourist Trip Booking Form",
+                bookingSubheading: "Select your trip, departure date, travelers count, and contact details to generate a confirmation reference.",
+                labelTrip: "Select Tourist Trip *",
+                labelDate: "Preferred Departure Date *",
+                labelTravelers: "Number of Travelers *",
+                labelFullName: "Full Name *",
+                labelEmail: "Email Address *",
+                labelPhone: "Phone / WhatsApp *",
+                phFullName: "Your full name",
+                estimatedTotalLabel: "Estimated Trip Total:",
+                submitBookingBtn: "Confirm Trip Booking & Generate Reference",
+                myBookingsTitle: "Saved Bookings",
+                footerBrand: "Explore Libya • اكتشف ليبيا",
+                footerCopy: "Interactive guide to cities, ruins, desert, mountains, hotels, and tours in Libya.",
+                viewCityDetails: "City Details & Photos",
+                perNight: "/ night",
+                bookThisTrip: "Book Trip",
+                bestTimeLabel: "Best Time to Visit:",
+                visionNoteLabel: "Visual Concept:",
+                attractionsLabel: "Top Attractions:",
+                noResults: "No destinations match your search or selected category.",
+                noBookingsYet: "No saved bookings yet. Use the form below to reserve your trip."
+            }
+        };
+
+        // أنواع الوجهات للفلترة
+        const categories = [
+            { id: "all", ar: "الكل", en: "All" },
+            { id: "historical", ar: "آثار تاريخية", en: "Historical Ruins" },
+            { id: "coastal", ar: "سواحل وتراث", en: "Coastal & Heritage" },
+            { id: "desert", ar: "صحراء وواحات", en: "Desert & Oases" },
+            { id: "mountain", ar: "جبال وطبيعة", en: "Mountains & Nature" }
+        ];
+
+        // بيانات المدن والمناطق الليبية الـ 6
+        const destinationsData = [
+            {
+                id: "tripoli",
+                category: "coastal",
+                name: { ar: "طرابلس", en: "Tripoli" },
+                region: { ar: "الساحل الغربي", en: "Western Coast" },
+                typeLabel: { ar: "سواحل وتراث", en: "Coastal & Heritage" },
+                bestTime: { ar: "مارس – يونيو وسبتمبر – نوفمبر", en: "Mar – Jun & Sep – Nov" },
+                shortDesc: {
+                    ar: "العاصمة الساحلية العريقة التي تجمع بين أزقة المدينة القديمة، قوس ماركوس أوريليوس، والواجهة البحرية النابضة.",
+                    en: "Libya's historic coastal capital blending the Old Town alleys, Arch of Marcus Aurelius, and a lively waterfront."
+                },
+                visionNote: {
+                    ar: "تصور يبرز التلاقي بين العمارة العثمانية والمتوسطية والأسواق التقليدية مع إطلالات الميناء.",
+                    en: "A concept highlighting Ottoman and Mediterranean architecture alongside traditional souks and harbor views."
+                },
+                attractions: {
+                    ar: ["المدينة القديمة (المدينا)", "قوس ماركوس أوريليوس", "ساحة الشهداء والكورنيش", "المتحف والأسواق الحرفية"],
+                    en: ["Old Town (Medina)", "Arch of Marcus Aurelius", "Martyrs' Square & Corniche", "Traditional Craft Souks"]
+                },
+                images: [
+                    { url: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80", caption: { ar: "الواجهة التاريخية والأسواق", en: "Historic Quarter & Souks" } },
+                    { url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80", caption: { ar: "ساحل المتوسط الذهبي", en: "Mediterranean Coastline" } }
+                ]
+            },
+            {
+                id: "leptis",
+                category: "historical",
+                name: { ar: "لبدة الكبرى (الخمس)", en: "Leptis Magna (Al-Khums)" },
+                region: { ar: "الساحل الشرقي لطرابلس", en: "East of Tripoli" },
+                typeLabel: { ar: "آثار تاريخية", en: "Historical Ruins" },
+                bestTime: { ar: "أكتوبر – مايو", en: "Oct – May" },
+                shortDesc: {
+                    ar: "واحدة من أروع المدن الرومانية المحفوظة على البحر المتوسط، وتشتهر بالمسرح الكبير، الساحة العامة، والحمامات الإمبراطورية.",
+                    en: "One of the finest preserved Roman cities on the Mediterranean, famed for its grand theater, forum, and basilica."
+                },
+                visionNote: {
+                    ar: "تصور معماري يبرز عظمة الأعمدة والمنحوتات الحجرية تحت ضوء الشمس المتوسطي المباشر.",
+                    en: "An architectural concept emphasizing grand colonnades and carved stone under crisp Mediterranean light."
+                },
+                attractions: {
+                    ar: ["المسرح الروماني الكبير", "بازيليكا سيفيروس", "الساحة العامة (الفورم)", "الميناء القديم والحمامات"],
+                    en: ["Grand Roman Theater", "Basilica of Severus", "Imperial Forum", "Ancient Port & Baths"]
+                },
+                images: [
+                    { url: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80", caption: { ar: "أعمدة وساحات لبدة الكبرى", en: "Colonnades of Leptis Magna" } },
+                    { url: "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=800&q=80", caption: { ar: "إرث العمارة الكلاسيكية", en: "Classical Stone Heritage" } }
+                ]
+            },
+            {
+                id: "sabratha",
+                category: "historical",
+                name: { ar: "صبراتة", en: "Sabratha" },
+                region: { ar: "الساحل الغربي", en: "Western Coast" },
+                typeLabel: { ar: "آثار تاريخية", en: "Historical Ruins" },
+                bestTime: { ar: "مارس – يونيو وأكتوبر – نوفمبر", en: "Mar – Jun & Oct – Nov" },
+                shortDesc: {
+                    ar: "مدينة أثرية ساحلية عريقة تضم مسرحاً رومانياً مهيباً يواجه البحر مباشرة ومعابد تاريخية فريدة.",
+                    en: "A historic coastal site featuring a monumental Roman theater facing the sea and ancient temples."
+                },
+                visionNote: {
+                    ar: "تصور يجمع بين مدرج المسرح المنحوت والبحر المفتوح في إطار بصري هادئ ومتوازن.",
+                    en: "A concept framing the tiered theater seats against open coastal horizons."
+                },
+                attractions: {
+                    ar: ["المسرح الروماني المطِل على البحر", "معبد سيرابيس", "المتحف الأثري بصبراتة", "الفسيفساء والأعمدة"],
+                    en: ["Sea-Facing Roman Theater", "Temple of Serapis", "Sabratha Archaeological Museum", "Mosaics & Colonnades"]
+                },
+                images: [
+                    { url: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=800&q=80", caption: { ar: "مدرج المسرح والأفق", en: "Tiered Theater & Horizon" } },
+                    { url: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80", caption: { ar: "مآثر الحضارات القديمة", en: "Ancient Mediterranean Ruins" } }
+                ]
+            },
+            {
+                id: "ghat",
+                category: "desert",
+                name: { ar: "غات والصحراء الكبرى", en: "Ghat & Sahara" },
+                region: { ar: "الجنوب الغربي (فزان)", en: "Southwestern Sahara" },
+                typeLabel: { ar: "صحراء وواحات", en: "Desert & Oases" },
+                bestTime: { ar: "نوفمبر – مارس", en: "Nov – Mar" },
+                shortDesc: {
+                    ar: "واحة صحراوية ساحرة قرب جبال أكاكوس، تزخر بالكثبان الذهبية، النقوش الصخرية القديمة، والثقافة الصحراوية الأصيلة.",
+                    en: "A desert oasis near the Acacus mountains renowned for golden dunes, ancient rock art, and rich desert culture."
+                },
+                visionNote: {
+                    ar: "تصور دافئ بلون الكهرمان والرمال يركز على صمت الصحراء، الرحلات البرية، والمخيمات تحت النجوم.",
+                    en: "Warm amber and sand tones focusing on desert stillness, overland expeditions, and starlit camps."
+                },
+                attractions: {
+                    ar: ["جبال أكاكوس والنقوش الصخرية", "كثبان تدرارت الحمراء", "واحة غات والنخيل", "التراث والموسيقى الصحراوية"],
+                    en: ["Acacus Mountains & Rock Art", "Tadrart Red Dunes", "Ghat Palm Oasis", "Desert Heritage & Crafts"]
+                },
+                images: [
+                    { url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80", caption: { ar: "كثبان الصحراء الذهبية", en: "Golden Sahara Dunes" } },
+                    { url: "https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=800&q=80", caption: { ar: "تكوينات صخرية في العمق الصحراوي", en: "Desert Sandstone Formations" } }
+                ]
+            },
+            {
+                id: "benghazi",
+                category: "coastal",
+                name: { ar: "بنغازي", en: "Benghazi" },
+                region: { ar: "الساحل الشرقي", en: "Eastern Coast" },
+                typeLabel: { ar: "سواحل وتراث", en: "Coastal & Heritage" },
+                bestTime: { ar: "أبريل – يونيو وأكتوبر – نوفمبر", en: "Apr – Jun & Oct – Nov" },
+                shortDesc: {
+                    ar: "ثاني أكبر المدن الليبية على الساحل الشرقي، تمتاز بروحها البحرية، حدائقها، وموقعها القريب من سواحل ومرتفعات الشرق.",
+                    en: "Libya's major eastern port city known for its maritime spirit, coastal breeze, and proximity to eastern highlights."
+                },
+                visionNote: {
+                    ar: "تصور عصري وبحري يجمع بين حيوية الميناء، الكورنيش، والانطلاق نحو الجبل الأخضر.",
+                    en: "A vibrant coastal concept uniting port energy, seafront promenades, and gateways east."
+                },
+                attractions: {
+                    ar: ["كورنيش بنغازي والميناء", "الحدائق والمنتزهات الساحلية", "الأسواق والمقاهي البحرية", "نقطة انطلاق الجبل الأخضر"],
+                    en: ["Benghazi Corniche & Harbor", "Coastal Parks", "Local Markets & Cafes", "Gateway to Jabal Akhdar"]
+                },
+                images: [
+                    { url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80", caption: { ar: "الساحل والنسيم البحري", en: "Coastal Breeze & Shore" } },
+                    { url: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80", caption: { ar: "طابع المدينة الساحلية", en: "Urban Coastal Character" } }
+                ]
+            },
+            {
+                id: "shahat",
+                category: "mountain",
+                name: { ar: "شحات والجبل الأخضر", en: "Shahat & Jabal Akhdar" },
+                region: { ar: "مرتفعات الجبل الأخضر", en: "Jabal Akhdar Highlands" },
+                typeLabel: { ar: "جبال وطبيعة", en: "Mountains & Nature" },
+                bestTime: { ar: "أبريل – أكتوبر", en: "Apr – Oct" },
+                shortDesc: {
+                    ar: "مرتفعات خضراء غناء تضم آثار قورينا التاريخية في شحات وسط غابات الأرز والبلوط والأودية الطبيعية الخلابة.",
+                    en: "Lush green highlands home to ancient Cyrene in Shahat surrounded by cedar woods, oak groves, and scenic valleys."
+                },
+                visionNote: {
+                    ar: "تصور طبيعي وتاريخي يبرز تداخل الخضرة الجبلية مع بقايا قورينا والهواء العليل.",
+                    en: "A nature-and-heritage vision blending highland greenery with ancient Cyrene and crisp air."
+                },
+                attractions: {
+                    ar: ["آثار قورينا في شحات", "غابات الجبل الأخضر والأودية", "المرتفعات والهضاب الخضراء", "مسارات المشي والتصوير الطبيعي"],
+                    en: ["Ancient Cyrene in Shahat", "Jabal Akhdar Forests & Valleys", "Green Highland Plateaus", "Nature Trails & Scenery"]
+                },
+                images: [
+                    { url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80", caption: { ar: "غابات ومرتفعات الجبل الأخضر", en: "Jabal Akhdar Woodland" } },
+                    { url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80", caption: { ar: "هضاب وأودية طبيعية", en: "Highland Ridges & Valleys" } }
+                ]
+            }
+        ];
+
+        // بيانات الفنادق والأسعار الليلية
+        const hotelsData = [
+            {
+                id: "h1",
+                cityId: "tripoli",
+                cityName: { ar: "طرابلس", en: "Tripoli" },
+                name: { ar: "فندق قصر المتوسط الساحلي", en: "Mediterranean Palace Hotel" },
+                pricePerNight: 145,
+                rating: 4.8,
+                amenities: { ar: ["إطلالة بحرية", "واي فاي مجاني", "إفطار مشمول", "نقل للمطار"], en: ["Sea View", "Free Wi-Fi", "Breakfast Included", "Airport Transfer"] },
+                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "h2",
+                cityId: "leptis",
+                cityName: { ar: "لبدة الكبرى (الخمس)", en: "Leptis Magna (Al-Khums)" },
+                name: { ar: "منتجع واحة الساحل الأثري", en: "Coastal Ruins Oasis Resort" },
+                pricePerNight: 120,
+                rating: 4.7,
+                amenities: { ar: ["قرب الموقع الأثري", "مسبح خارجي", "مرشد سياحي", "موقف سيارات"], en: ["Near Ruins", "Outdoor Pool", "Tour Desk", "Free Parking"] },
+                image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "h3",
+                cityId: "ghat",
+                cityName: { ar: "غات والصحراء الكبرى", en: "Ghat & Sahara" },
+                name: { ar: "نُزُل واحة غات الصحراوي", en: "Ghat Sahara Oasis Lodge" },
+                pricePerNight: 110,
+                rating: 4.9,
+                amenities: { ar: ["رحلات صحراوية 4x4", "جلسات نجوم ليلية", "ضيافة تقليدية", "إطلالة الواحة"], en: ["4x4 Desert Excursions", "Stargazing Deck", "Local Hospitality", "Oasis View"] },
+                image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "h4",
+                cityId: "shahat",
+                cityName: { ar: "شحات والجبل الأخضر", en: "Shahat & Jabal Akhdar" },
+                name: { ar: "فندق هضبة الجبل الأخضر", en: "Green Mountain Ridge Hotel" },
+                pricePerNight: 125,
+                rating: 4.7,
+                amenities: { ar: ["إطلالة جبلية", "أجواء معتدلة", "مطعم محلي", "واي فاي مجاني"], en: ["Highland View", "Cool Climate", "Local Dining", "Free Wi-Fi"] },
+                image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "h5",
+                cityId: "benghazi",
+                cityName: { ar: "بنغازي", en: "Benghazi" },
+                name: { ar: "فندق الكورنيش الشرقي", en: "Eastern Corniche Suites" },
+                pricePerNight: 135,
+                rating: 4.6,
+                amenities: { ar: ["موقع مركزي", "قرب الكورنيش", "غرف عائلية", "إفطار صباحي"], en: ["Central Location", "Near Corniche", "Family Rooms", "Morning Breakfast"] },
+                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "h6",
+                cityId: "sabratha",
+                cityName: { ar: "صبراتة", en: "Sabratha" },
+                name: { ar: "استراحة نسيم صبراتة البحرية", en: "Sabratha Breeze Guesthouse" },
+                pricePerNight: 95,
+                rating: 4.6,
+                amenities: { ar: ["قريب من المسرح", "إفطار ليبي", "حديقة هادئة", "استقبال 24 ساعة"], en: ["Near Theater", "Local Breakfast", "Garden Courtyard", "24h Reception"] },
+                image: "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        // بيانات الرحلات السياحية ومدتها
+        const tripsData = [
+            {
+                id: "t1",
+                cityId: "leptis",
+                title: { ar: "رحلة الآثار الساحلية: طرابلس، لبدة وصبراتة", en: "Coastal Ruins Tour: Tripoli, Leptis & Sabratha" },
+                duration: { ar: "3 أيام / 2 ليالٍ", en: "3 Days / 2 Nights" },
+                price: 390,
+                departure: { ar: "انطلاق يومي من طرابلس • 08:00 ص", en: "Daily departure from Tripoli • 08:00 AM" },
+                highlights: {
+                    ar: ["جولة في المدينة القديمة بطرابلس", "استكشاف مسرح وساحة لبدة الكبرى", "زيارة المسرح الروماني في صبراتة"],
+                    en: ["Tripoli Old Town walking tour", "Explore Leptis Magna theater & forum", "Visit sea-facing Sabratha theater"]
+                },
+                image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "t2",
+                cityId: "ghat",
+                title: { ar: "مغامرة غات وجبال أكاكوس الصحراوية", en: "Ghat & Acacus Sahara Expedition" },
+                duration: { ar: "5 أيام / 4 ليالٍ", en: "5 Days / 4 Nights" },
+                price: 780,
+                departure: { ar: "انطلاق أسبوعي (الخميس) • رحلات 4x4", en: "Weekly departure (Thu) • 4x4 Overland" },
+                highlights: {
+                    ar: ["مشاهدة النقوش الصخرية في أكاكوس", "تخييم بين كثبان تدرارت الحمراء", "جولة في واحة غات والتراث المحلي"],
+                    en: ["Prehistoric rock art in Acacus", "Camping amidst Tadrart red dunes", "Ghat oasis & desert heritage visit"]
+                },
+                image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "t3",
+                cityId: "shahat",
+                title: { ar: "رحلة الجبل الأخضر وآثار شحات (قورينا)", en: "Jabal Akhdar & Shahat (Cyrene) Escape" },
+                duration: { ar: "4 أيام / 3 ليالٍ", en: "4 Days / 3 Nights" },
+                price: 520,
+                departure: { ar: "انطلاق من بنغازي / الجبل الأخضر • 09:00 ص", en: "Departs Benghazi / Highlands • 09:00 AM" },
+                highlights: {
+                    ar: ["استكشاف مدينة قورينا الأثرية في شحات", "نزهات وسط غابات وأودية الجبل الأخضر", "جلسات تصوير طبيعي في المرتفعات"],
+                    en: ["Explore ancient Cyrene in Shahat", "Walks through Jabal Akhdar forests & valleys", "Scenic highland photography stops"]
+                },
+                image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        // حالة التطبيق
+        let currentLang = "ar";
+        let selectedCategory = "all";
+        let searchTerm = "";
+        let selectedCityId = "tripoli";
+        let selectedHotelCity = "all";
+        let bookings = JSON.parse(localStorage.getItem("libya_tour_bookings_v1")) || [];
+
+        function showToast(msg) {
+            const box = document.getElementById("toastBox");
+            document.getElementById("toastMsg").textContent = msg;
+            box.classList.remove("translate-y-24", "opacity-0");
+            setTimeout(() => box.classList.add("translate-y-24", "opacity-0"), 3200);
+        }
+
+        // 8. تبديل اللغة العربية (RTL) والإنجليزية (LTR)
+        function applyLanguage() {
+            const isAr = currentLang === "ar";
+            document.documentElement.lang = isAr ? "ar" : "en";
+            document.body.dir = isAr ? "rtl" : "ltr";
+
+            const dict = i18n[currentLang];
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (dict[key] !== undefined) {
+                    el.placeholder = dict[key];
+                }
+            });
+
+            document.getElementById("brandTitle").textContent = dict.brandTitle;
+            document.getElementById("brandSubtitle").textContent = dict.brandSubtitle;
+            document.getElementById("langToggleLabel").textContent = dict.langToggleLabel;
+            document.getElementById("footerBrand").textContent = dict.footerBrand;
+
+            // تحديث أسماء المدن على الخريطة SVG
+            destinationsData.forEach(city => {
+                const labelEl = document.querySelector(`.pin-label-${city.id}`);
+                if (labelEl) labelEl.textContent = city.name[currentLang];
+            });
+
+            renderCategoryFilters();
+            renderDestinations();
+            renderMapPanel();
+            renderMapQuickButtons();
+            renderHotelCityFilter();
+            renderHotels();
+            renderTrips();
+            populateBookingSelect();
+            updateBookingEstimate();
+            updateBookingsBadge();
+        }
+
+        // فلترة المدن حسب النوع
+        function renderCategoryFilters() {
+            const container = document.getElementById("categoryFilters");
+            container.innerHTML = categories.map(cat => {
+                const active = selectedCategory === cat.id;
+                return `
+                    <button type="button" onclick="setCategoryFilter('${cat.id}')"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${
+                                active
+                                    ? "bg-libyaTeal text-white shadow-md"
+                                    : "bg-white text-libyaInk hover:bg-libyaSandWarm border border-libyaInk/10"
+                            }">
+                        ${cat[currentLang]}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function setCategoryFilter(catId) {
+            selectedCategory = catId;
+            renderCategoryFilters();
+            renderDestinations();
+        }
+
+        // 1 & 2 & 4. عرض المدن والوجهات
+        function renderDestinations() {
+            const grid = document.getElementById("destinationsGrid");
+            const q = searchTerm.trim().toLowerCase();
+
+            const filtered = destinationsData.filter(city => {
+                const matchCat = selectedCategory === "all" || city.category === selectedCategory;
+                if (!matchCat) return false;
+                if (!q) return true;
+                const haystack = [
+                    city.name.ar, city.name.en,
+                    city.region.ar, city.region.en,
+                    city.typeLabel.ar, city.typeLabel.en,
+                    city.shortDesc.ar, city.shortDesc.en,
+                    ...city.attractions.ar, ...city.attractions.en
+                ].join(" ").toLowerCase();
+                return haystack.includes(q);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-10 text-center text-libyaSlate font-bold border border-libyaInk/10">${i18n[currentLang].noResults}</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(city => `
+                <div class="tour-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[16/10] bg-libyaInk relative overflow-hidden">
+                            ${safeImg(city.images[0].url, city.name[currentLang], "w-full h-full object-cover hover:scale-105 transition-transform duration-500")}
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-xl bg-white/95 text-libyaInk text-xs font-extrabold shadow-xs">
+                                ${city.typeLabel[currentLang]}
+                            </span>
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-libyaInk/80 text-white text-[11px] font-bold">
+                                ${city.region[currentLang]}
+                            </span>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-black text-libyaInk">${city.name[currentLang]}</h3>
+                            <p class="text-sm text-libyaSlate leading-relaxed">${city.shortDesc[currentLang]}</p>
+
+                            <div class="bg-libyaSand rounded-xl p-3 text-xs text-libyaSlate border border-libyaInk/8">
+                                <strong class="text-libyaDune">${i18n[currentLang].visionNoteLabel}</strong> ${city.visionNote[currentLang]}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-2">
+                        <button type="button" onclick="openCityModal('${city.id}')"
+                                class="flex-1 py-2.5 px-4 rounded-xl bg-libyaTeal hover:bg-libyaTealDark text-white font-extrabold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-images"></i>
+                            <span>${i18n[currentLang].viewCityDetails}</span>
+                        </button>
+                        <button type="button" onclick="selectCityAndScroll('${city.id}', 'map-section')"
+                                title="${i18n[currentLang].navMap}"
+                                class="w-10 h-10 rounded-xl bg-libyaSand hover:bg-libyaSandWarm text-libyaInk border border-libyaInk/10 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-location-dot text-libyaDune"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // 4. نافذة تفاصيل المدينة مع الصور والتصور وأبرز المعالم
+        function openCityModal(cityId) {
+            const city = destinationsData.find(c => c.id === cityId);
+            if (!city) return;
+
+            const cityHotels = hotelsData.filter(h => h.cityId === cityId);
+            const cityTrips = tripsData.filter(t => t.cityId === cityId);
+
+            const body = document.getElementById("cityModalBody");
+            body.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-xl bg-libyaTeal/12 text-libyaTeal text-xs font-extrabold">${city.typeLabel[currentLang]}</span>
+                            <span class="px-3 py-1 rounded-xl bg-libyaDune/15 text-libyaDune text-xs font-extrabold">${city.region[currentLang]}</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-black text-libyaInk">${city.name[currentLang]}</h3>
+                        <p class="text-xs font-bold text-libyaSlate mt-1">
+                            <i class="fa-regular fa-calendar text-libyaTeal mx-1"></i>
+                            ${i18n[currentLang].bestTimeLabel} ${city.bestTime[currentLang]}
+                        </p>
+                    </div>
+
+                    <!-- معرض صور المدينة -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        ${city.images.map(img => `
+                            <div class="rounded-2xl overflow-hidden border border-libyaInk/10 bg-libyaSand">
+                                <div class="aspect-[16/10]">${safeImg(img.url, img.caption[currentLang])}</div>
+                                <div class="p-2.5 text-xs font-bold text-libyaInk text-center">${img.caption[currentLang]}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+
+                    <p class="text-sm sm:text-base text-libyaSlate leading-relaxed">${city.shortDesc[currentLang]}</p>
+
+                    <div class="bg-libyaSand rounded-2xl p-4 border border-libyaInk/10">
+                        <h4 class="text-sm font-black text-libyaInk mb-1">${i18n[currentLang].visionNoteLabel}</h4>
+                        <p class="text-sm text-libyaSlate">${city.visionNote[currentLang]}</p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-black text-libyaInk mb-2.5">${i18n[currentLang].attractionsLabel}</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${city.attractions[currentLang].map(att => `
+                                <span class="px-3 py-1.5 rounded-xl bg-libyaTeal/10 text-libyaInk text-xs font-bold border border-libyaTeal/20">${att}</span>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    ${cityHotels.length || cityTrips.length ? `
+                        <div class="pt-3 border-t border-libyaInk/10 flex flex-wrap items-center justify-between gap-3">
+                            <span class="text-xs font-bold text-libyaSlate">
+                                ${currentLang === "ar"
+                                    ? `فنادق متاحة: ${cityHotels.length} • رحلات منظمة: ${cityTrips.length}`
+                                    : `Hotels: ${cityHotels.length} • Guided Tours: ${cityTrips.length}`}
+                            </span>
+                            <a href="#booking-form-section" onclick="closeCityModal()" class="px-5 py-2.5 rounded-xl bg-libyaDune hover:bg-libyaDuneLight text-white text-xs sm:text-sm font-extrabold transition-colors">
+                                ${i18n[currentLang].bookNow}
+                            </a>
+                        </div>
+                    ` : ""}
+                </div>
+            `;
+
+            const modal = document.getElementById("cityModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCityModal() {
+            const modal = document.getElementById("cityModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // 7. مزامنة الخريطة التفاعلية مع المدينة المختارة
+        function selectCity(cityId) {
+            selectedCityId = cityId;
+            renderMapPanel();
+            renderMapQuickButtons();
+        }
+
+        function selectCityAndScroll(cityId, targetSectionId = "map-section") {
+            selectCity(cityId);
+            const sec = document.getElementById(targetSectionId);
+            if (sec) sec.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function renderMapQuickButtons() {
+            const container = document.getElementById("mapQuickButtons");
+            container.innerHTML = destinationsData.map(city => {
+                const active = city.id === selectedCityId;
+                return `
+                    <button type="button" onclick="selectCity('${city.id}')"
+                            class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all ${
+                                active
+                                    ? "bg-libyaDune text-white shadow-xs"
+                                    : "bg-libyaSand text-libyaInk hover:bg-libyaSandWarm border border-libyaInk/10"
+                            }">
+                        ${city.name[currentLang]}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderMapPanel() {
+            const city = destinationsData.find(c => c.id === selectedCityId) || destinationsData[0];
+            document.getElementById("mapSelectedTag").textContent = city.name[currentLang];
+
+            const cityHotels = hotelsData.filter(h => h.cityId === city.id);
+            const cityTrips = tripsData.filter(t => t.cityId === city.id);
+
+            const panel = document.getElementById("mapCityPanel");
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-libyaInk relative">
+                        ${safeImg(city.images[0].url, city.name[currentLang], "w-full h-full object-cover")}
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-xl bg-white/95 text-libyaInk text-xs font-extrabold">
+                            ${city.typeLabel[currentLang]}
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="text-xs font-bold text-libyaDune">${city.region[currentLang]}</span>
+                        <h3 class="text-2xl font-black text-libyaInk">${city.name[currentLang]}</h3>
+                        <p class="text-sm text-libyaSlate mt-1.5 leading-relaxed">${city.shortDesc[currentLang]}</p>
+                    </div>
+
+                    <div class="bg-libyaSand rounded-2xl p-3.5 border border-libyaInk/10 space-y-2 text-xs">
+                        <div class="font-extrabold text-libyaInk">
+                            <i class="fa-solid fa-hotel text-libyaTeal mx-1"></i>
+                            ${currentLang === "ar" ? "الفنادق المرتبطة:" : "Linked Hotels:"}
+                        </div>
+                        ${cityHotels.length
+                            ? cityHotels.map(h => `<div class="flex justify-between text-libyaSlate font-semibold"><span>${h.name[currentLang]}</span><span class="text-libyaTeal font-black">$${h.pricePerNight}${i18n[currentLang].perNight}</span></div>`).join("")
+                            : `<div class="text-libyaSlate">${currentLang === "ar" ? "فنادق قريبة متاحة ضمن المسار الساحلي." : "Nearby coastal hotels available along the route."}</div>`
+                        }
+                    </div>
+
+                    <div class="bg-libyaSand rounded-2xl p-3.5 border border-libyaInk/10 space-y-2 text-xs">
+                        <div class="font-extrabold text-libyaInk">
+                            <i class="fa-solid fa-route text-libyaDune mx-1"></i>
+                            ${currentLang === "ar" ? "الرحلات المتجهة:" : "Available Tours:"}
+                        </div>
+                        ${cityTrips.length
+                            ? cityTrips.map(t => `<div class="flex justify-between text-libyaSlate font-semibold"><span>${t.title[currentLang]}</span><span class="text-libyaDune font-black">$${t.price}</span></div>`).join("")
+                            : `<div class="text-libyaSlate">${currentLang === "ar" ? "يمكن دمج هذه الوجهة ضمن الرحلات الإقليمية." : "Included within regional multi-stop tours."}</div>`
+                        }
+                    </div>
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-libyaInk/10 flex gap-2.5">
+                    <button type="button" onclick="openCityModal('${city.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-libyaTeal hover:bg-libyaTealDark text-white text-xs sm:text-sm font-extrabold transition-colors">
+                        ${i18n[currentLang].viewCityDetails}
+                    </button>
+                    <a href="#booking-form-section" class="py-2.5 px-4 rounded-xl bg-libyaDune hover:bg-libyaDuneLight text-white text-xs sm:text-sm font-extrabold transition-colors">
+                        ${i18n[currentLang].bookNow}
+                    </a>
+                </div>
+            `;
+        }
+
+        // 3. عرض الفنادق والأسعار
+        function renderHotelCityFilter() {
+            const sel = document.getElementById("hotelCityFilter");
+            const currentVal = sel.value || "all";
+            sel.innerHTML = `<option value="all">${i18n[currentLang].filterAllCities}</option>` +
+                destinationsData.map(c => `<option value="${c.id}">${c.name[currentLang]}</option>`).join("");
+            sel.value = currentVal;
+        }
+
+        function renderHotels() {
+            const grid = document.getElementById("hotelsGrid");
+            const list = selectedHotelCity === "all"
+                ? hotelsData
+                : hotelsData.filter(h => h.cityId === selectedHotelCity);
+
+            grid.innerHTML = list.map(hotel => `
+                <div class="tour-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[16/10] bg-libyaInk relative overflow-hidden">
+                            ${safeImg(hotel.image, hotel.name[currentLang], "w-full h-full object-cover")}
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-xl bg-white/95 text-libyaInk text-xs font-extrabold">
+                                ${hotel.cityName[currentLang]}
+                            </span>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-libyaInk/85 text-libyaGold text-xs font-black flex items-center gap-1">
+                                <i class="fa-solid fa-star text-[11px]"></i> ${hotel.rating}
+                            </span>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-lg sm:text-xl font-black text-libyaInk">${hotel.name[currentLang]}</h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${hotel.amenities[currentLang].map(am => `
+                                    <span class="px-2.5 py-1 rounded-lg bg-libyaSand text-libyaSlate text-xs font-semibold border border-libyaInk/8">${am}</span>
+                                `).join("")}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-3 border-t border-libyaInk/10 flex items-center justify-between">
+                        <div>
+                            <span class="text-2xl font-black text-libyaTeal">$${hotel.pricePerNight}</span>
+                            <span class="text-xs font-bold text-libyaSlate">${i18n[currentLang].perNight}</span>
+                        </div>
+                        <a href="#booking-form-section" onclick="preselectTripForCity('${hotel.cityId}')" class="px-4 py-2 rounded-xl bg-libyaSand hover:bg-libyaTeal text-libyaInk hover:text-white text-xs font-extrabold border border-libyaInk/15 transition-colors">
+                            ${i18n[currentLang].bookNow}
+                        </a>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // 5. عرض الرحلات السياحية ومدتها
+        function renderTrips() {
+            const grid = document.getElementById("tripsGrid");
+            grid.innerHTML = tripsData.map(trip => `
+                <div class="tour-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[16/10] bg-libyaInk relative overflow-hidden">
+                            ${safeImg(trip.image, trip.title[currentLang], "w-full h-full object-cover")}
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-xl bg-libyaDune text-white text-xs font-extrabold shadow-xs">
+                                <i class="fa-regular fa-clock mx-1"></i> ${trip.duration[currentLang]}
+                            </span>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-lg sm:text-xl font-black text-libyaInk leading-snug">${trip.title[currentLang]}</h3>
+                            <p class="text-xs font-bold text-libyaTeal">
+                                <i class="fa-solid fa-location-arrow mx-1"></i> ${trip.departure[currentLang]}
+                            </p>
+
+                            <ul class="space-y-1.5 pt-1 text-xs sm:text-sm text-libyaSlate">
+                                ${trip.highlights[currentLang].map(h => `
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-libyaTeal mt-1 text-xs"></i>
+                                        <span>${h}</span>
+                                    </li>
+                                `).join("")}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-4 border-t border-libyaInk/10 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs text-libyaSlate block">${currentLang === "ar" ? "للفرد الواحد" : "Per traveler"}</span>
+                            <span class="text-2xl font-black text-libyaInk">$${trip.price}</span>
+                        </div>
+                        <button type="button" onclick="selectTripAndScroll('${trip.id}')" class="px-5 py-2.5 rounded-xl bg-libyaDune hover:bg-libyaDuneLight text-white text-xs sm:text-sm font-extrabold shadow-dune-glow transition-all">
+                            ${i18n[currentLang].bookThisTrip}
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // 6. نموذج حجز الرحلات التفاعلي وحفظ الحجوزات
+        function populateBookingSelect() {
+            const sel = document.getElementById("bookingTripSelect");
+            const currentVal = sel.value || tripsData[0].id;
+            sel.innerHTML = tripsData.map(t =>
+                `<option value="${t.id}">${t.title[currentLang]} (${t.duration[currentLang]}) — $${t.price}</option>`
+            ).join("");
+            sel.value = currentVal;
+        }
+
+        function selectTripAndScroll(tripId) {
+            document.getElementById("bookingTripSelect").value = tripId;
+            updateBookingEstimate();
+            document.getElementById("booking-form-section").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function preselectTripForCity(cityId) {
+            const matchingTrip = tripsData.find(t => t.cityId === cityId);
+            if (matchingTrip) {
+                document.getElementById("bookingTripSelect").value = matchingTrip.id;
+                updateBookingEstimate();
+            }
+        }
+
+        function updateBookingEstimate() {
+            const tripId = document.getElementById("bookingTripSelect").value;
+            const travelers = Math.max(1, parseInt(document.getElementById("bookingTravelersInput").value || "1", 10));
+            const trip = tripsData.find(t => t.id === tripId) || tripsData[0];
+            document.getElementById("bookingEstimatedTotal").textContent = `$${(trip.price * travelers).toLocaleString()}`;
+        }
+
+        function updateBookingsBadge() {
+            document.getElementById("bookingsCountBadge").textContent = bookings.length;
+        }
+
+        function renderMyBookingsModal() {
+            const container = document.getElementById("myBookingsList");
+            if (bookings.length === 0) {
+                container.innerHTML = `<p class="text-center text-sm font-bold text-libyaSlate py-8">${i18n[currentLang].noBookingsYet}</p>`;
+                return;
+            }
+            container.innerHTML = bookings.map(b => `
+                <div class="p-4 rounded-2xl bg-libyaSand border border-libyaInk/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2">
+                            <span dir="ltr" class="px-2.5 py-0.5 rounded-lg bg-libyaTeal text-white font-black text-xs">${b.ref}</span>
+                            <span class="font-black text-libyaInk">${b.tripTitle}</span>
+                        </div>
+                        <div class="text-xs text-libyaSlate font-semibold">
+                            ${b.travelerName} • ${b.date} • ${b.travelers} ${currentLang === "ar" ? "مسافر" : "travelers"} • <strong class="text-libyaDune">$${b.total}</strong>
+                        </div>
+                    </div>
+                    <button type="button" onclick="cancelBookingByRef('${b.ref}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-extrabold transition-colors self-start sm:self-center">
+                        ${currentLang === "ar" ? "إلغاء" : "Cancel"}
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function cancelBookingByRef(ref) {
+            bookings = bookings.filter(b => b.ref !== ref);
+            localStorage.setItem("libya_tour_bookings_v1", JSON.stringify(bookings));
+            updateBookingsBadge();
+            renderMyBookingsModal();
+            showToast(currentLang === "ar" ? `تم إلغاء الحجز ${ref}` : `Cancelled booking ${ref}`);
+        }
+
+        // تهيئة الأحداث عند التحميل
+        document.addEventListener("DOMContentLoaded", () => {
+            const today = new Date().toISOString().split("T")[0];
+            const dateInput = document.getElementById("bookingDateInput");
+            dateInput.min = today;
+            dateInput.value = today;
+
+            applyLanguage();
+
+            // تبديل اللغة
+            document.getElementById("langToggleBtn").addEventListener("click", () => {
+                currentLang = currentLang === "ar" ? "en" : "ar";
+                applyLanguage();
+                showToast(currentLang === "ar" ? "تم التبديل إلى العربية" : "Switched to English");
+            });
+
+            // قائمة الجوال
+            const mobileMenu = document.getElementById("mobileMenu");
+            document.getElementById("mobileMenuBtn").addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+            document.querySelectorAll(".mobile-nav-link").forEach(a => a.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+            // البحث في الهيرو وفي قسم الوجهات
+            const heroSearch = document.getElementById("heroSearchInput");
+            const destSearch = document.getElementById("destSearchInput");
+
+            heroSearch.addEventListener("input", (e) => {
+                searchTerm = e.target.value;
+                destSearch.value = searchTerm;
+                renderDestinations();
+            });
+            destSearch.addEventListener("input", (e) => {
+                searchTerm = e.target.value;
+                heroSearch.value = searchTerm;
+                renderDestinations();
+            });
+
+            // فلتر الفنادق حسب المدينة
+            document.getElementById("hotelCityFilter").addEventListener("change", (e) => {
+                selectedHotelCity = e.target.value;
+                renderHotels();
+            });
+
+            // تقدير تكلفة الحجز
+            document.getElementById("bookingTripSelect").addEventListener("change", updateBookingEstimate);
+            document.getElementById("bookingTravelersInput").addEventListener("input", updateBookingEstimate);
+
+            // إرسال نموذج حجز الرحلة
+            document.getElementById("tripBookingForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const tripId = document.getElementById("bookingTripSelect").value;
+                const trip = tripsData.find(t => t.id === tripId) || tripsData[0];
+                const date = document.getElementById("bookingDateInput").value;
+                const travelers = Math.max(1, parseInt(document.getElementById("bookingTravelersInput").value || "1", 10));
+                const travelerName = document.getElementById("bookingNameInput").value.trim();
+                const email = document.getElementById("bookingEmailInput").value.trim();
+                const phone = document.getElementById("bookingPhoneInput").value.trim();
+
+                const ref = "LY-" + Math.floor(10000 + Math.random() * 89999);
+                const total = trip.price * travelers;
+
+                const record = {
+                    ref,
+                    tripId: trip.id,
+                    tripTitle: trip.title[currentLang],
+                    date,
+                    travelers,
+                    travelerName,
+                    email,
+                    phone,
+                    total
+                };
+
+                bookings.unshift(record);
+                localStorage.setItem("libya_tour_bookings_v1", JSON.stringify(bookings));
+                updateBookingsBadge();
+
+                const confirmCard = document.getElementById("bookingConfirmationCard");
+                confirmCard.classList.remove("hidden");
+                confirmCard.innerHTML = currentLang === "ar"
+                    ? `<div class="flex flex-wrap items-center justify-between gap-2">
+                           <span class="text-sm font-black text-emerald-900"><i class="fa-solid fa-circle-check text-emerald-600 mx-1"></i> تم تأكيد حجز رحلتك بنجاح!</span>
+                           <span dir="ltr" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-black">REF: ${ref}</span>
+                       </div>
+                       <p class="text-xs sm:text-sm text-emerald-950 font-semibold">
+                           الرحلة: <strong>${record.tripTitle}</strong> • التاريخ: <strong>${date}</strong> • المسافرون: <strong>${travelers}</strong> • الإجمالي: <strong>$${total}</strong>
+                       </p>`
+                    : `<div class="flex flex-wrap items-center justify-between gap-2">
+                           <span class="text-sm font-black text-emerald-900"><i class="fa-solid fa-circle-check text-emerald-600 mx-1"></i> Trip booking confirmed!</span>
+                           <span dir="ltr" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-black">REF: ${ref}</span>
+                       </div>
+                       <p class="text-xs sm:text-sm text-emerald-950 font-semibold">
+                           Tour: <strong>${record.tripTitle}</strong> • Date: <strong>${date}</strong> • Travelers: <strong>${travelers}</strong> • Total: <strong>$${total}</strong>
+                       </p>`;
+
+                e.target.reset();
+                dateInput.value = today;
+                document.getElementById("bookingTravelersInput").value = 2;
+                updateBookingEstimate();
+                showToast(currentLang === "ar" ? `تم إصدار مرجع الحجز ${ref}` : `Booking reference ${ref} created`);
+            });
+
+            // نافذة تفاصيل المدينة
+            document.getElementById("closeCityModalBtn").addEventListener("click", closeCityModal);
+            document.getElementById("cityModalBackdrop").addEventListener("click", closeCityModal);
+
+            // نافذة حجوزاتي
+            const myBookingsModal = document.getElementById("myBookingsModal");
+            document.getElementById("openMyBookingsBtn").addEventListener("click", () => {
+                renderMyBookingsModal();
+                myBookingsModal.classList.remove("hidden");
+                myBookingsModal.classList.add("flex");
+            });
+            document.getElementById("closeMyBookingsBtn").addEventListener("click", () => {
+                myBookingsModal.classList.add("hidden");
+                myBookingsModal.classList.remove("flex");
+            });
+            document.getElementById("myBookingsBackdrop").addEventListener("click", () => {
+                myBookingsModal.classList.add("hidden");
+                myBookingsModal.classList.remove("flex");
+            });
+        });
+    </script>
+</body>
+</html>
